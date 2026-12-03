@@ -6,6 +6,8 @@ mod held;
 mod utils;
     use utils::*;
 
+mod sound;
+
 fn main(){
     /*
     let mut key_buffer:[Option<Key>;10]=[None;10];

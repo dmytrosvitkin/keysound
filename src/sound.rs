@@ -18,7 +18,7 @@ pub(crate)fn load_pcm16_wavs(paths:Vec<PathBuf>)->Vec<Vec<f32>>{
         let mut sound_samples:Vec<f32>=Vec::new();
 
         while rcl_counter+8<=bytes.len(){
-            let sound_chunk_id=&bytes[rcl_counter..rcl_counter+4];
+            let sound_chunk_id:&[u8]=&bytes[rcl_counter..rcl_counter+4];
             let sound_chunk_size:usize=u32::from_le_bytes(
                 [
                     bytes[rcl_counter+4],

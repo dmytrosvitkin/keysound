@@ -7,4 +7,5 @@ repository = "https://github.com/dmytrosvitkin/keysound"
 license = "BSD-3-Clause"
 
 [dependencies]
+cpal = "0.18.2"
 rdev = "0.5.3"

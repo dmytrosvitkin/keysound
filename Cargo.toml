@@ -1,9 +1,10 @@
 [package]
-name = "basic-rust-template"
+name = "keysound"
 version = "0.0.0"
 publish = false
 edition = "2024"
-repository = "https://github.com/dmytrosvitkin/basic-rust-template"
+repository = "https://github.com/dmytrosvitkin/keysound"
 license = "BSD-3-Clause"
 
 [dependencies]
+rdev = "0.5.3"

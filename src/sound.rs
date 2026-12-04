@@ -75,3 +75,62 @@ pub(crate)fn load_pcm16_wavs(paths:Vec<PathBuf>)->Vec<Vec<f32>>{
 
     sounds
 }
+
+#[derive(Clone,Copy)]
+pub(super)struct SoundSlot{
+    is_active:bool,
+    id:usize,
+    position:usize
+}
+
+impl SoundSlot{
+    pub(super)const fn new(is_active:bool,id:usize,position:usize)->Self{
+        Self{
+            is_active,
+            id,
+            position
+        }
+    }
+
+    pub(super)const fn is_active(&self)->bool{
+        self.is_active
+    }
+
+    pub(super)const fn get_id(&self)->usize{
+        self.id
+    }
+
+    pub(super)const fn get_position(&self)->usize{
+        self.position
+    }
+
+    pub(super)const fn get_all(&self)->(bool,usize,usize){
+        (
+            self.is_active(),
+            self.get_id(),
+            self.get_position()
+        )
+    }
+
+    pub(super)const fn change_is_active(&mut self,is_active:bool)->&mut Self{
+        self.is_active=is_active;
+        self
+    }
+
+    pub(super)const fn set_id(&mut self,id:usize)->&mut Self{
+        self.id=id;
+        self
+    }
+
+    pub(super)const fn set_position(&mut self,position:usize)->&mut Self{
+        self.position=position;
+        self
+    }
+
+    pub(super)const fn set_all(&mut self,is_active:bool,id:usize,position:usize)->&mut Self{
+        self
+            .change_is_active(is_active)
+            .set_id(id)
+            .set_position(position)
+    }
+}
